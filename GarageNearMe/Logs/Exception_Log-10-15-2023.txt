@@ -1,0 +1,42 @@
+
+Log Entry : 
+Timestamp : 9:29:58 PM Sunday, October 15, 2023 
+Controller : commonMethods.cs
+Action : updateDynamicCount
+Message: Message : SqlDateTime overflow. Must be between 1/1/1753 12:00:00 AM and 12/31/9999 11:59:59 PM. StackTrace :    at System.Data.SqlClient.TdsParser.TdsExecuteRPC(SqlCommand cmd, _SqlRPC[] rpcArray, Int32 timeout, Boolean inSchema, SqlNotificationRequest notificationRequest, TdsParserStateObject stateObj, Boolean isCommandProc, Boolean sync, TaskCompletionSource`1 completion, Int32 startRpc, Int32 startParam)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at GarageNearMe.DAL.garageDetailsDAL.addNewGarage(GarageDetails GarageDetails) in D:\SuBali Infotech\Client Projects\Sanika Deshmukh\WebApp\GarageNearMe\Find-Garage-Project-Details\GarageNearMe\DAL\garageDetailsDAL.cs:line 39
+   at GarageNearMe.BAL.commonMethods.addNewGarage(GarageDetails GarageDetails) in D:\SuBali Infotech\Client Projects\Sanika Deshmukh\WebApp\GarageNearMe\Find-Garage-Project-Details\GarageNearMe\BAL\commonMethods.cs:line 30Source : System.Data
+-------------------------------*****-------------------------------
+
+Log Entry : 
+Timestamp : 9:44:01 PM Sunday, October 15, 2023 
+Controller : commonMethods.cs
+Action : updateDynamicCount
+Message: Message : Format of the initialization string does not conform to specification starting at index 0. StackTrace :    at System.Data.Common.DbConnectionOptions.GetKeyValuePair(String connectionString, Int32 currentPosition, StringBuilder buffer, Boolean useOdbcRules, String& keyname, String& keyvalue)
+   at System.Data.Common.DbConnectionOptions.ParseInternal(Hashtable parsetable, String connectionString, Boolean buildChain, Hashtable synonyms, Boolean firstKey)
+   at System.Data.Common.DbConnectionOptions..ctor(String connectionString, Hashtable synonyms, Boolean useOdbcRules)
+   at System.Data.SqlClient.SqlConnectionString..ctor(String connectionString)
+   at System.Data.SqlClient.SqlConnectionFactory.CreateConnectionOptions(String connectionString, DbConnectionOptions previous)
+   at System.Data.ProviderBase.DbConnectionFactory.GetConnectionPoolGroup(DbConnectionPoolKey key, DbConnectionPoolGroupOptions poolOptions, DbConnectionOptions& userConnectionOptions)
+   at System.Data.SqlClient.SqlConnection.ConnectionString_Set(DbConnectionPoolKey key)
+   at System.Data.SqlClient.SqlConnection.set_ConnectionString(String value)
+   at System.Data.SqlClient.SqlConnection..ctor(String connectionString, SqlCredential credential)
+   at GarageNearMe.DAL.garageDetailsDAL.addNewGarage(GarageDetails GarageDetails) in D:\SuBali Infotech\Client Projects\Sanika Deshmukh\WebApp\GarageNearMe\Find-Garage-Project-Details\GarageNearMe\DAL\garageDetailsDAL.cs:line 47
+   at GarageNearMe.BAL.commonMethods.addNewGarage(GarageDetails GarageDetails) in D:\SuBali Infotech\Client Projects\Sanika Deshmukh\WebApp\GarageNearMe\Find-Garage-Project-Details\GarageNearMe\BAL\commonMethods.cs:line 30Source : System.Data
+-------------------------------*****-------------------------------
+
+Log Entry : 
+Timestamp : 10:24:26 PM Sunday, October 15, 2023 
+Controller : adminConfig
+Action : UploadFile
+Message: Message : Access to the path 'D:\SuBali Infotech\Client Projects\Sanika Deshmukh\WebApp\GarageNearMe\Find-Garage-Project-Details\GarageNearMe\img\Garages' is denied. StackTrace :    at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy)
+   at System.IO.FileStream..ctor(String path, FileMode mode)
+   at System.Web.HttpPostedFile.SaveAs(String filename)
+   at GarageNearMe.BAL.commonMethods.UploadFile(HttpPostedFileBase File, String FilePath) in D:\SuBali Infotech\Client Projects\Sanika Deshmukh\WebApp\GarageNearMe\Find-Garage-Project-Details\GarageNearMe\BAL\commonMethods.cs:line 82Source : mscorlib
+-------------------------------*****-------------------------------

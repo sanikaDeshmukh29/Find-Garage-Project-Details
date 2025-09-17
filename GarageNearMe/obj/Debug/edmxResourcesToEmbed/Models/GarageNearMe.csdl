@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="GarageNearMeModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="GarageNearMeEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="GarageDetails" EntityType="GarageNearMeModel.GarageDetail" />
+    <EntitySet Name="UserDetails" EntityType="GarageNearMeModel.UserDetail" />
+    <FunctionImport Name="addNewGarage" ReturnType="Collection(Decimal)">
+      <Parameter Name="Name" Mode="In" Type="String" />
+      <Parameter Name="Type" Mode="In" Type="String" />
+      <Parameter Name="Address" Mode="In" Type="String" />
+      <Parameter Name="pincode" Mode="In" Type="Int32" />
+      <Parameter Name="TwitterLink" Mode="In" Type="String" />
+      <Parameter Name="FacebookLink" Mode="In" Type="String" />
+      <Parameter Name="LinkedInLink" Mode="In" Type="String" />
+      <Parameter Name="InstagramLink" Mode="In" Type="String" />
+      <Parameter Name="CreatedBy" Mode="In" Type="String" />
+      <Parameter Name="CreatedOn" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="getGarageDetails" ReturnType="Collection(GarageNearMeModel.getGarageDetails_Result)" />
+    <FunctionImport Name="getGarageDetailsByID" ReturnType="Collection(GarageNearMeModel.getGarageDetailsByID_Result)">
+      <Parameter Name="ID" Mode="In" Type="Int32" />
+    </FunctionImport>
+  </EntityContainer>
+  <EntityType Name="GarageDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="pincode" Type="Int32" />
+    <Property Name="TwitterLink" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="FacebookLink" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="LinkedInLink" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="InstagramLink" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="UserDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="emailID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <ComplexType Name="getGarageDetails_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Name" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Type" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Address" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="pincode" Nullable="true" />
+    <Property Type="String" Name="TwitterLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="FacebookLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="LinkedInLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="InstagramLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="getGarageDetailsByID_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Name" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="Type" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="Address" Nullable="true" MaxLength="500" />
+    <Property Type="Int32" Name="pincode" Nullable="true" />
+    <Property Type="String" Name="TwitterLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="FacebookLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="LinkedInLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="InstagramLink" Nullable="true" MaxLength="500" />
+    <Property Type="String" Name="CreatedBy" Nullable="true" MaxLength="50" />
+    <Property Type="DateTime" Name="CreatedOn" Nullable="true" Precision="23" />
+  </ComplexType>
+</Schema>
